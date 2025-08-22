@@ -126,7 +126,7 @@ The chatbot uses a specialized system prompt (`system_prompt.md`) that configure
 ├── install.sh               # Installation script
 ├── setup.py                 # Python setup script (legacy)
 ├── test_setup.py            # Environment test script
-├── .env.example             # Environment template
+├── env-example              # Environment template
 ├── sample_performance.csv   # Sample CSV data
 └── sample_benchmark.json    # Sample JSON data
 ```
