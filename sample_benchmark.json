@@ -1,0 +1,63 @@
+{
+  "benchmark_results": {
+    "test_name": "RISC-V Performance Analysis",
+    "date": "2025-08-22",
+    "hardware": {
+      "processor": "RV64GC Custom",
+      "frequency": "3.5 GHz",
+      "cores": 8,
+      "cache_hierarchy": {
+        "l1_instruction": "32KB",
+        "l1_data": "32KB", 
+        "l2_unified": "256KB",
+        "l3_shared": "8MB"
+      }
+    },
+    "workloads": [
+      {
+        "name": "matrix_multiply",
+        "cycles": 1250000,
+        "instructions": 1800000,
+        "ipc": 1.44,
+        "cache_misses": {
+          "l1": 45000,
+          "l2": 12000,
+          "l3": 3500
+        },
+        "branch_mispredictions": 8500
+      },
+      {
+        "name": "fft_computation", 
+        "cycles": 890000,
+        "instructions": 1450000,
+        "ipc": 1.63,
+        "cache_misses": {
+          "l1": 32000,
+          "l2": 8500,
+          "l3": 2100
+        },
+        "branch_mispredictions": 5200
+      },
+      {
+        "name": "crypto_aes",
+        "cycles": 675000,
+        "instructions": 1200000,
+        "ipc": 1.78,
+        "cache_misses": {
+          "l1": 18000,
+          "l2": 4500,
+          "l3": 900
+        },
+        "branch_mispredictions": 2800
+      }
+    ],
+    "performance_counters": {
+      "total_cycles": 3500000,
+      "total_instructions": 5850000,
+      "overall_ipc": 1.67,
+      "memory_bandwidth_utilization": 0.78,
+      "power_consumption": 18.5,
+      "thermal_reading": 84.2
+    }
+  }
+}

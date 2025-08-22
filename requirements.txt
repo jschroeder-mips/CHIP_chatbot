@@ -1,0 +1,20 @@
+# Chip Performance Analyzer - Python Dependencies
+
+# Google GenAI SDK for Gemini API integration
+google-genai[aiohttp]>=1.31.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Core Python libraries (usually included with Python)
+# - json (built-in)
+# - csv (built-in) 
+# - asyncio (built-in)
+# - pathlib (built-in)
+# - dataclasses (built-in since Python 3.7)
+# - typing (built-in)
+# - os (built-in)
+
+# Optional: For enhanced data analysis capabilities
+# pandas>=2.0.0  # Uncomment for advanced CSV/data analysis
+# numpy>=1.24.0  # Uncomment for numerical analysis

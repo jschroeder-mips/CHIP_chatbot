@@ -1,0 +1,12 @@
+# Chip Performance Analyzer - Environment Configuration
+# Copy this file to .env and fill in your API credentials
+
+# === Google GenAI API Configuration ===
+
+# Option 1: Gemini Developer API (Recommended for getting started)
+# Get your API key from: https://aistudio.google.com/apikey
+GEMINI_API_KEY="YOUR_API_KEY"
+
+# Model selection - see: https://ai.google.dev/gemini-api/docs/models
+# Popular options: gemini-2.5-flash, gemini-2.5-pro
+GEMINI_MODEL="gemini-2.5-flash"

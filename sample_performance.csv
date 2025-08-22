@@ -1,0 +1,7 @@
+processor,architecture,clock_speed_ghz,ipc,cache_l1_hit_rate,cache_l2_hit_rate,power_watts,thermal_temp_c
+RV64G_Core1,RISC-V,3.2,1.45,0.96,0.89,12.5,78
+RV64G_Core2,RISC-V,3.4,1.52,0.94,0.91,14.2,82
+MIPS64_Core1,MIPS,2.8,1.38,0.93,0.86,11.8,75
+MIPS64_Core2,MIPS,3.0,1.41,0.95,0.88,13.1,79
+Custom_DSP1,Custom,2.5,2.1,0.98,0.94,8.9,68
+Custom_DSP2,Custom,2.7,2.3,0.97,0.93,9.8,71
