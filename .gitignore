@@ -6,7 +6,9 @@ __pycache__/
 *.txt
 !requirements.txt
 *.json
+!sample_benchmarks.json
 *.csv
+!sample_performance.csv
 
 # C extensions
 *.so
