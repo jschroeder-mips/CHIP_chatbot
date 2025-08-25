@@ -211,6 +211,81 @@ class ChipAnalyzerChatbot:
             print(f"❌ Error loading JSON file: {e}")
             raise
     
+    def open_text_file(self, filepath: str) -> FileUpload:
+        """
+        Tool to open and parse text files for AI analysis
+        
+        Args:
+            filepath: Path to the text file
+            
+        Returns:
+            FileUpload object with text file data
+        """
+        try:
+            filepath = Path(filepath)
+            if not filepath.exists():
+                raise FileNotFoundError(f"File not found: {filepath}")
+            
+            if not filepath.suffix.lower() == '.txt':
+                raise ValueError("File must have .txt extension")
+            
+            # Read text file
+            with open(filepath, 'r', encoding='utf-8') as f:
+                text_content = f.read()
+            
+            # Count lines and words for metadata
+            lines = text_content.split('\n')
+            line_count = len(lines)
+            word_count = len(text_content.split())
+            char_count = len(text_content)
+            
+            # Create formatted content with metadata
+            content_lines = []
+            content_lines.append(f"Text File: {filepath.name}")
+            content_lines.append(f"Lines: {line_count}")
+            content_lines.append(f"Words: {word_count}")
+            content_lines.append(f"Characters: {char_count}")
+            content_lines.append(f"File Size: {filepath.stat().st_size} bytes")
+            content_lines.append("")
+            
+            # For trace files or other structured text, add sample lines
+            if filepath.name.lower().endswith('trace.txt') or 'inst' in filepath.name.lower():
+                content_lines.append("File Type: Instruction Trace (detected)")
+                content_lines.append("")
+            
+            content_lines.append("Content Preview (first 50 lines):")
+            content_lines.append("-" * 50)
+            
+            # Add first 50 lines for preview
+            preview_lines = lines[:50]
+            content_lines.extend(preview_lines)
+            
+            if line_count > 50:
+                content_lines.append(f"\n... and {line_count - 50} more lines")
+                content_lines.append("\nLast 10 lines:")
+                content_lines.append("-" * 20)
+                content_lines.extend(lines[-10:])
+            
+            # If file is very large, limit the content size
+            content = "\n".join(content_lines)
+            if len(content) > 8000:  # Limit for very large files
+                content = content[:8000] + "\n\n[Content truncated for preview - use specific line ranges for detailed analysis]"
+            
+            file_upload = FileUpload(
+                filename=filepath.name,
+                content=content,
+                file_type="txt",
+                rows=line_count
+            )
+            
+            self.uploaded_files.append(file_upload)
+            print(f"✅ Successfully loaded text file: {filepath.name} ({line_count} lines, {word_count} words)")
+            return file_upload
+            
+        except Exception as e:
+            print(f"❌ Error loading text file: {e}")
+            raise
+    
     def list_uploaded_files(self) -> List[str]:
         """List all currently uploaded files"""
         if not self.uploaded_files:
@@ -221,6 +296,8 @@ class ChipAnalyzerChatbot:
             info = f"{i}. {file_upload.filename} ({file_upload.file_type.upper()})"
             if file_upload.file_type == "csv":
                 info += f" - {file_upload.rows} rows, {len(file_upload.columns)} columns"
+            elif file_upload.file_type == "txt":
+                info += f" - {file_upload.rows} lines"
             file_list.append(info)
         
         return file_list
@@ -292,6 +369,7 @@ async def main():
     print("\nCommands:")
     print("  /csv <filepath>   - Load CSV file for analysis")
     print("  /json <filepath>  - Load JSON file for analysis")
+    print("  /txt <filepath>   - Load text file for analysis (e.g., traces, logs)")
     print("  /files            - List uploaded files")
     print("  /clear            - Clear all uploaded files")
     print("  /help             - Show this help")
@@ -326,6 +404,7 @@ async def main():
                     print("\nCommands:")
                     print("  /csv <filepath>   - Load CSV file for analysis")
                     print("  /json <filepath>  - Load JSON file for analysis")
+                    print("  /txt <filepath>   - Load text file for analysis (e.g., traces, logs)")
                     print("  /files            - List uploaded files")
                     print("  /clear            - Clear all uploaded files")
                     print("  /help             - Show this help")
@@ -361,6 +440,17 @@ async def main():
                     
                     try:
                         chatbot.open_json_file(parts[1])
+                    except Exception as e:
+                        print(f"❌ Error: {e}")
+                    continue
+                
+                elif command == '/txt':
+                    if len(parts) < 2:
+                        print("❌ Usage: /txt <filepath>")
+                        continue
+                    
+                    try:
+                        chatbot.open_text_file(parts[1])
                     except Exception as e:
                         print(f"❌ Error: {e}")
                     continue
