@@ -5,7 +5,8 @@ A specialized AI assistant for chip design and performance analysis, focusing on
 ## Features
 
 - 🤖 **Specialized AI Assistant**: Expert-level chip design analysis using Google's Gemini AI
-- 📊 **File Upload Support**: Upload CSV and JSON files for performance data analysis
+- 📊 **File Upload Support**: Upload CSV, JSON, and text files for performance data analysis
+- 📝 **Text File Analysis**: Support for instruction traces, logs, and other text-based data files
 - 🔬 **Performance Focus**: Optimized for IPC analysis, cache performance, and architectural bottlenecks
 - ⚡ **Modern Setup**: Uses uv for fast dependency management with pip fallback
 - 🔧 **Environment Management**: Uses python-dotenv for secure API key management
@@ -80,7 +81,8 @@ This will check:
 
 ### Interactive Commands
 - `/csv <filepath>` - Load CSV file for analysis
-- `/json <filepath>` - Load JSON file for analysis  
+- `/json <filepath>` - Load JSON file for analysis
+- `/txt <filepath>` - Load text file for analysis (e.g., traces, logs)
 - `/files` - List uploaded files
 - `/clear` - Clear all uploaded files
 - `/help` - Show available commands
@@ -90,8 +92,11 @@ This will check:
 The project includes sample files to test the functionality:
 - `sample_performance.csv` - Processor performance metrics
 - `sample_benchmark.json` - Detailed benchmark results
+- `inst_trace.txt` - RISC-V instruction trace example
 
-### Example Session
+### Example Sessions
+
+#### CSV Analysis
 ```
 🔬 You: /csv sample_performance.csv
 ✅ Successfully loaded CSV: sample_performance.csv (6 rows, 8 columns)
@@ -99,6 +104,16 @@ The project includes sample files to test the functionality:
 🔬 You: Analyze the IPC performance across different architectures
 🤖 Assistant: Based on the uploaded performance data, I can see significant 
 variations in IPC across architectures...
+```
+
+#### Text File Analysis
+```
+🔬 You: /txt inst_trace.txt
+✅ Successfully loaded text file: inst_trace.txt (149 lines, 892 words)
+
+🔬 You: What RISC-V instructions are most frequent in this trace?
+🤖 Assistant: Analyzing the instruction trace, I can see several patterns...
+The most frequent instructions are memory operations (sd) and arithmetic...
 ```
 
 ## System Prompt
